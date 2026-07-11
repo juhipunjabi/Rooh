@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Rooh</title>
+<meta name="theme-color" content="#3C3489">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rooh">
+<link rel="apple-touch-icon" href="Icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="Icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple-50:#EEEDFE; --purple-100:#CECBF6; --purple-200:#AFA9EC;
+    --purple-400:#7F77DD; --purple-600:#534AB7; --purple-800:#3C3489; --purple-900:#26215C;
+    --bg:#FAFAF9; --card:#FFFFFF; --text:#232227; --text-secondary:#6E6C76; --border:#E6E4EE;
+    --green:#3B6D11;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161522; --card:#1F1E30; --text:#F3F2FA; --text-secondary:#A7A4BD; --border:#332F4A; }
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; background:var(--bg); }
+  body{
+    color:var(--text); font-family:'Inter',-apple-system,system-ui,sans-serif;
+    min-height:100vh; padding-bottom:78px;
+  }
+  .wrap{ max-width:480px; margin:0 auto; padding:env(safe-area-inset-top,16px) 16px 24px; }
+  .logo-header{ width:100%; border-radius:14px; overflow:hidden; margin-bottom:18px; }
+  .logo-header img{ width:100%; display:block; }
+  h2.section-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:22px; margin:4px 0 14px; color:var(--purple-800); }
+  @media (prefers-color-scheme: dark){ h2.section-title{ color:var(--purple-200); } }
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .row-between{ display:flex; justify-content:space-between; align-items:center; }
+  .label{ font-size:13px; color:var(--text-secondary); }
+  .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .stat-card{ background:var(--purple-50); border-radius:12px; padding:14px; }
+  @media (prefers-color-scheme: dark){ .stat-card{ background:#2A2745; } }
+  .stat-num{ font-size:24px; font-weight:600; color:var(--purple-800); margin:2px 0 0; }
+  @media (prefers-color-scheme: dark){ .stat-num{ color:var(--purple-100); } }
+  .stat-label{ font-size:12px; color:var(--text-secondary); }
+
+  select, input[type=text]{
+    width:100%; height:44px; border-radius:10px; border:1px solid var(--border);
+    padding:0 12px; font-size:14px; background:var(--card); color:var(--text); font-family:inherit;
+  }
+  select:focus, input:focus, textarea:focus{ outline:none; border-color:var(--purple-400); }
+  textarea{
+    width:100%; border-radius:12px; border:1px solid var(--border);
+    padding:12px 14px; font-family:'Inter',sans-serif; font-size:14px;
+    resize:vertical; background:var(--card); color:var(--text);
+  }
+  button{ font-family:inherit; cursor:pointer; }
+  button:active{ transform:scale(0.98); }
+  .btn-primary{
+    width:100%; border:none; font-weight:600; font-size:15px; padding:14px;
+    border-radius:12px; background:var(--purple-800); color:white;
+  }
+  .btn-secondary{
+    border:1px solid var(--border); background:var(--card); color:var(--text);
+    font-size:13px; font-weight:500; padding:9px 14px; border-radius:10px;
+  }
+  .icon-btn{ border:none; background:transparent; color:var(--text-secondary); padding:6px; display:flex; align-items:center; }
+  .chip{
+    display:inline-flex; align-items:center; gap:8px; background:var(--purple-50);
+    color:var(--purple-800); padding:8px 12px; border-radius:20px; font-size:13px; font-weight:500;
+    margin:0 8px 8px 0;
+  }
+  @media (prefers-color-scheme: dark){ .chip{ background:#2A2745; color:var(--purple-100); } }
+  .chip button{ border:none; background:transparent; color:inherit; font-size:15px; line-height:1; padding:0; }
+  .workout-row{ display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); }
+  .workout-row:last-child{ border-bottom:none; }
+  .workout-row input[type=text]{ border:none; background:transparent; padding:0; height:auto; font-size:14px; }
+
+  .quotebox{ margin:14px 0; padding:16px 18px; border-radius:14px; background:var(--purple-50); }
+  @media (prefers-color-scheme: dark){ .quotebox{ background:#2A2745; } }
+  .quotebox p{ font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:500; margin:0; color:var(--purple-900); line-height:1.5; }
+  @media (prefers-color-scheme: dark){ .quotebox p{ color:var(--purple-100); } }
+
+  .question-box{ padding:18px; border-radius:14px; background:var(--purple-800); color:white; margin-bottom:14px; }
+  .question-box p{ font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:500; margin:0; line-height:1.5; }
+
+  .cal-nav{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .cal-nav .month-label{ font-weight:600; font-size:15px; }
+  .view-toggle{ display:flex; gap:6px; margin-bottom:14px; }
+  .view-toggle button{ flex:1; padding:8px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13px; font-weight:500; }
+  .view-toggle button.active{ background:var(--purple-800); color:white; border-color:var(--purple-800); }
+  .weekday-row{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:6px; }
+  .weekday-row span{ text-align:center; font-size:11px; color:var(--text-secondary); font-weight:500; }
+  .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+  .cal-cell{
+    aspect-ratio:1; border-radius:9px; display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:500; background:var(--card); border:1px solid var(--border); cursor:pointer; color:var(--text);
+  }
+  .cal-cell.empty{ background:transparent; border:none; cursor:default; }
+  .cal-cell.today{ border:2px solid var(--purple-600); }
+
+  .overlay{ position:fixed; inset:0; background:rgba(20,15,35,0.55); display:flex; align-items:flex-end; justify-content:center; z-index:50; }
+  .overlay.hidden{ display:none; }
+  .modal{ background:var(--bg); width:100%; max-width:480px; border-radius:20px 20px 0 0; padding:20px 20px calc(env(safe-area-inset-bottom,16px) + 20px); max-height:85vh; overflow-y:auto; }
+  .modal-handle{ width:36px; height:4px; background:var(--border); border-radius:4px; margin:0 auto 14px; }
+  .modal h3{ font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600; margin:0 0 14px; }
+
+  .navbar{
+    position:fixed; bottom:0; left:0; right:0; background:var(--card); border-top:1px solid var(--border);
+    display:flex; padding:8px 6px calc(env(safe-area-inset-bottom,6px)); z-index:40;
+  }
+  .navbar button{
+    flex:1; background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:6px 0; color:var(--text-secondary); font-size:11px; font-family:inherit;
+  }
+  .navbar button.active{ color:var(--purple-600); }
+  .navbar svg{ width:21px; height:21px; }
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="logo-header"><img src="logo-header.jpg" alt="Rooh"></div>
+
+  <div id="tab-overview">
+    <h2 class="section-title">Overview</h2>
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <p class="label">Today</p>
+          <p style="font-weight:600;font-size:16px;margin:2px 0 0;" id="ov-date"></p>
+        </div>
+        <div style="text-align:right;">
+          <p class="label">Streak</p>
+          <p style="font-weight:600;font-size:16px;margin:2px 0 0;color:var(--purple-600);" id="ov-streak">0 days</p>
+        </div>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><p class="stat-label">This month</p><p class="stat-num" id="ov-month-pct">0%</p></div>
+      <div class="stat-card"><p class="stat-label">Total entries</p><p class="stat-num" id="ov-total">0</p></div>
+    </div>
+  </div>
+
+  <div id="tab-workouts" class="hidden">
+    <h2 class="section-title">Workouts</h2>
+    <div class="card">
+      <p class="label" style="margin-bottom:8px;">Log for today</p>
+      <select id="workout-select"></select>
+      <button class="btn-primary" style="margin-top:10px;" id="log-workout-btn">Add to today</button>
+      <div id="today-chips" style="margin-top:14px;"></div>
+    </div>
+    <div id="quote-slot"></div>
+    <div class="card">
+      <div class="row-between" style="margin-bottom:10px;">
+        <p class="label">Manage your workouts</p>
+      </div>
+      <div id="workout-manage-list"></div>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <input type="text" id="new-workout-name" placeholder="New workout name">
+        <button class="btn-secondary" id="add-workout-btn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-calendar" class="hidden">
+    <h2 class="section-title">Calendar</h2>
+    <div class="view-toggle">
+      <button id="view-week-btn">Week</button>
+      <button id="view-month-btn" class="active">Month</button>
+    </div>
+    <div class="cal-nav">
+      <button class="icon-btn" id="cal-prev">&#8592;</button>
+      <span class="month-label" id="cal-label"></span>
+      <button class="icon-btn" id="cal-next">&#8594;</button>
+    </div>
+    <div class="weekday-row">
+      <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+
+  <div id="tab-journal" class="hidden">
+    <h2 class="section-title">Journal</h2>
+    <div class="question-box">
+      <p id="journal-question"></p>
+    </div>
+    <textarea id="journal-text" rows="6" placeholder="Write whatever's true right now..."></textarea>
+    <button class="btn-primary" style="margin-top:12px;" id="journal-save-btn">Save today's entry</button>
+    <p style="text-align:center;font-size:13px;color:var(--green);margin:8px 0 0;display:none;font-weight:500;" id="journal-saved-msg">Saved</p>
+
+    <div style="margin-top:24px;">
+      <p class="label" style="margin-bottom:10px;">Past entries</p>
+      <div id="past-entries"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="overlay hidden" id="day-overlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 id="day-modal-date"></h3>
+    <p class="label" style="margin-bottom:8px;">Workouts</p>
+    <div id="day-workout-list" style="margin-bottom:16px;"></div>
+    <p class="label" style="margin-bottom:8px;">Journal</p>
+    <textarea id="day-journal-text" rows="4" style="margin-bottom:16px;"></textarea>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-primary" style="flex:2;" id="day-save-btn">Save</button>
+      <button class="btn-secondary" style="flex:1;color:#A32D2D;" id="day-delete-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <button class="nav-btn active" data-tab="overview">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+    Overview
+  </button>
+  <button class="nav-btn" data-tab="workouts">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+    Workouts
+  </button>
+  <button class="nav-btn" data-tab="calendar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+    Calendar
+  </button>
+  <button class="nav-btn" data-tab="journal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13a3 3 0 013 3v13H7a3 3 0 01-3-3V4z"/><path d="M8 9h8M8 13h6"/></svg>
+    Journal
+  </button>
+</nav>
+
+<script>
+function loadJSON(key, fallback){
+  try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch(e){ return fallback; }
+}
+function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+const DEFAULT_WORKOUTS = [
+  {id:'w-deadbug', name:'Dead bug'},
+  {id:'w-birddog', name:'Bird dog'},
+  {id:'w-plank', name:'Plank'},
+  {id:'w-bridge', name:'Glute bridge'},
+  {id:'w-wall', name:'Wall check'}
+];
+
+function getWorkouts(){ return loadJSON('rooh:workouts', DEFAULT_WORKOUTS); }
+function setWorkouts(list){ saveJSON('rooh:workouts', list); }
+
+function dateKey(d){ return d.toISOString().slice(0,10); }
+function todayKey(){ return dateKey(new Date()); }
+
+function loadDay(key){ return loadJSON('rooh:log:'+key, {done:{}, journal:'', quote:'', questionIdx:null}); }
+function saveDay(key, data){ saveJSON('rooh:log:'+key, data); }
+function deleteDay(key){ try{ localStorage.removeItem('rooh:log:'+key); }catch(e){} }
+
+const QUOTES = [
+"The obstacle is the path.",
+"You have power over your mind, not outside events.",
+"What you seek is seeking you.",
+"Freedom is found in truth, not in the pursuit of it.",
+"He who conquers himself is the mightiest warrior.",
+"Nothing external to you has any power over you.",
+"The quieter you become, the more you can hear.",
+"Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.",
+"Do every act as if it were your last.",
+"The wound is the place where the light enters you.",
+"Set your life on fire. Seek those who fan your flames.",
+"It is not that we have a short time to live, but that we waste a lot of it.",
+"Discipline is the bridge between goals and accomplishment.",
+"Truth is a pathless land.",
+"Stillness is where creativity and solutions to problems are found.",
+"The body benefits from movement, and the mind benefits from stillness.",
+"Small deeds done are better than great deeds planned.",
+"When you know how to listen, everybody is the guru.",
+"Simplicity is the ultimate sophistication.",
+"You are not a drop in the ocean, you are the entire ocean in a drop.",
+"The mind is everything. What you think you become.",
+"Action expresses priorities.",
+"Only the disciplined ones in life are free.",
+"He who has a why to live can bear almost any how.",
+"The cave you fear to enter holds the treasure you seek.",
+"A river cuts through rock not because of its power but its persistence.",
+"You cannot always control what goes on outside, but you can always control what goes on inside.",
+"Knowing yourself is the beginning of all wisdom.",
+"Do not wait for the perfect moment, take the moment and make it perfect.",
+"Fall seven times, stand up eight.",
+"Well done is better than well said.",
+"Between stimulus and response there is a space. In that space is our power to choose.",
+"The soul becomes dyed with the color of its thoughts.",
+"Turn your wounds into wisdom.",
+"Patience is bitter, but its fruit is sweet.",
+"What lies behind us and before us are small matters compared to what lies within us.",
+"Character is who you are when no one is watching.",
+"A jug fills drop by drop.",
+"He who is not courageous enough to take risks will accomplish nothing in life.",
+"The quality of your life is the quality of your relationships."
+];
+
+const QUESTIONS = [
+"What did you say today that was true, and what did you leave unsaid on purpose?",
+"Where did you spend energy performing instead of being?",
+"What would you do differently if no one was watching?",
+"What's one thing you did today purely because it was right, not because it was easy?",
+"When did you feel most like yourself today?",
+"What are you avoiding by staying busy?",
+"If today were the last day of this current version of you, what would you want to have noticed?",
+"What did your body tell you today that your mind ignored?",
+"Where did you choose comfort over growth today?",
+"What's a feeling you rushed past today without naming it?",
+"Who did you compare yourself to today, and what did that cost you?",
+"What did you complete today that you're proud of, quietly?",
+"What did you start today that you have no intention of finishing?",
+"Where in your day did silence say more than words would have?",
+"What would you tell yourself from six months ago about today?",
+"What's something you know to be true that you're still not living by?",
+"Did today ask more of your patience or your courage?",
+"What did you protect today — your time, your peace, your standards?",
+"Where did you shrink to make someone else comfortable?",
+"What's one thing you did today that your future self will thank you for?",
+"What did you assume about someone today that you never actually asked them?",
+"When did you feel full today, and when did you feel like you were performing fullness?",
+"What's a small discomfort you sat with today instead of escaping?",
+"Did you finish today with more clarity or more noise?",
+"What did you forgive today — yourself or someone else?",
+"Where did urgency fool you into skipping what actually mattered?",
+"What's something you did today out of habit that no longer serves you?",
+"What did you choose not to say, and was that wisdom or fear?",
+"Who showed up for you today, and did you notice?",
+"What did today reveal about what you actually value, versus what you say you value?",
+"Where did you seek approval today instead of clarity?",
+"What's one truth about yourself you're still not fully ready to accept?",
+"What did stillness teach you today, if you allowed any?",
+"When did today feel effortless, and what made it that way?",
+"What's something you did today that aligned with who you're trying to become?",
+"Did you listen today, or were you just waiting to speak?",
+"What did you carry today that wasn't yours to carry?",
+"Where did you notice your own strength today, without needing to prove it?",
+"What's a decision today you made from fullness rather than fear?",
+"What did you learn about your limits today?",
+"Where did you rush a moment that deserved more of you?",
+"What's something you did today that no one will ever know about, and that's exactly why it mattered?",
+"Did today's version of you keep a promise made by yesterday's version?",
+"What did you notice in your body when you were being honest versus when you weren't?",
+"What's a boundary you held today, even quietly?",
+"Where did you confuse being needed with being valued?",
+"What did today teach you about the difference between reacting and responding?",
+"What's something you did today that felt small but was actually brave?",
+"Where did you seek certainty today when patience was what was actually needed?",
+"What did you notice about your own energy — where did it drain, where did it return?",
+"What's a moment today you'd like to live again, differently?",
+"Where did today ask you to choose between being liked and being honest?",
+"What did you do today that your ten-year-old self would recognize as truly you?",
+"What's something today that felt like duty and something that felt like devotion — could you tell them apart?",
+"Where did you let go today of something you were holding too tightly?",
+"What did today show you about your relationship with rest?",
+"What's a question you asked yourself today that you didn't fully answer?",
+"Where did you notice the gap between what you said and what you meant?",
+"What did you do today that came from discipline rather than motivation?",
+"What's something today that reminded you life doesn't need to be earned to be enjoyed?",
+"Where did you meet an old fear with a new response?",
+"What did you notice about the people you chose to be around today?",
+"What's a thought you had today that wasn't true, but you believed anyway?",
+"Where did you choose depth over speed today?",
+"What did today reveal about what you're actually afraid of?",
+"What's one way you took care of your future self today?",
+"Where did you notice yourself performing certainty you didn't actually feel?",
+"What did quiet confidence look like for you today, versus loud confidence?",
+"What's something today you did with your whole attention, even briefly?",
+"Where did today test whether your calm was real or just controlled?",
+"What did you do today that you'd want your children, someday, to have seen?",
+"What's a moment today when you chose your own voice over the noise around you?",
+"Where did you notice the difference between being humble and being small?",
+"What did you learn today about what you can actually let go of, without losing yourself?",
+"What's something today you did not because it was expected, but because it was true?",
+"Where did today ask for your presence, and did you give it?",
+"What did you notice about your own patience today — with yourself, with others?",
+"What's a habit today that quietly built the person you're becoming?",
+"Where did you resist the urge to fix, explain, or defend?",
+"What did today teach you about trusting your first instinct?",
+"What's something you did today that felt aligned even though it wasn't convenient?",
+"Where did you notice grace today — given or received?",
+"What did today reveal about the story you tell yourself about who you are?",
+"What's a moment today you chose stillness over reaction?",
+"Where did you let something be simple today, instead of making it complicated?",
+"What did you notice today about the space between what you want and what you need?",
+"What's something today you did with quiet consistency, no fanfare?",
+"Where did today ask you to trust without proof?",
+"What did you learn today about what actually restores you?",
+"What's a version of honesty today that was gentle rather than harsh?",
+"Where did you notice yourself seeking noise to avoid a feeling?",
+"What did today teach you about the cost of saying yes when you meant no?",
+"What's something today that felt like real progress, even if invisible to anyone else?",
+"Where did you choose your standards over convenience today?",
+"What did you notice today about how you speak to yourself when no one's listening?",
+"What's a fear today you moved through instead of around?",
+"Where did today remind you that you don't need to be everything to everyone?",
+"What did you protect today that felt fragile but was actually essential?",
+"What's something today you did simply because it was true to you, full stop?",
+"What would today look like if you trusted that you are already enough?"
+];
+
+function seededIndex(key, poolLen){
+  let hash = 0;
+  for(let i=0;i<key.length;i++){ hash = (hash*31 + key.charCodeAt(i)) >>> 0; }
+  return hash % poolLen;
+}
+
+function getQuestionForDay(key){
+  const day = loadDay(key);
+  if(day.questionIdx !== null && day.questionIdx !== undefined) return QUESTIONS[day.questionIdx];
+  let qstate = loadJSON('rooh:qstate', null);
+  if(!qstate || !qstate.order || qstate.order.length !== QUESTIONS.length){
+    const order = QUESTIONS.map((_,i)=>i);
+    for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+    qstate = {order, pointer:0};
+  }
+  if(qstate.pointer >= qstate.order.length){
+    const order = QUESTIONS.map((_,i)=>i);
+    for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+    qstate = {order, pointer:0};
+  }
+  const idx = qstate.order[qstate.pointer];
+  qstate.pointer += 1;
+  saveJSON('rooh:qstate', qstate);
+  day.questionIdx = idx;
+  saveDay(key, day);
+  return QUESTIONS[idx];
+}
+
+let activeTab = 'overview';
+function switchTab(tab){
+  activeTab = tab;
+  ['overview','workouts','calendar','journal'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('hidden', t!==tab);
+  });
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.tab===tab);
+  });
+  if(tab==='overview') renderOverview();
+  if(tab==='workouts') renderWorkoutsTab();
+  if(tab==='calendar') renderCalendar();
+  if(tab==='journal') renderJournalTab();
+}
+document.querySelectorAll('.nav-btn').forEach(b=>{
+  b.addEventListener('click', ()=>switchTab(b.dataset.tab));
+});
+
+function renderOverview(){
+  const today = new Date();
+  document.getElementById('ov-date').textContent = today.toLocaleDateString(undefined,{weekday:'long', month:'short', day:'numeric'});
+
+  let streak = 0, d = new Date();
+  const workouts = getWorkouts();
+  while(workouts.length){
+    const key = dateKey(d);
+    const day = loadDay(key);
+    const allDone = workouts.every(w => day.done && day.done[w.id]);
+    if(allDone){ streak++; d.setDate(d.getDate()-1); } else break;
+  }
+  document.getElementById('ov-streak').textContent = streak + (streak===1?' day':' days');
+
+  const y = today.getFullYear(), m = today.getMonth();
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+  let totalPct = 0, daysCounted = 0;
+  for(let dd=1; dd<=Math.min(daysInMonth, today.getDate()); dd++){
+    const key = dateKey(new Date(y,m,dd));
+    const day = loadDay(key);
+    if(workouts.length){
+      const doneCount = workouts.filter(w=>day.done && day.done[w.id]).length;
+      totalPct += doneCount/workouts.length;
+      daysCounted++;
+    }
+  }
+  const pct = daysCounted ? Math.round((totalPct/daysCounted)*100) : 0;
+  document.getElementById('ov-month-pct').textContent = pct+'%';
+
+  let total = 0;
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(k && k.startsWith('rooh:log:')) total++;
+  }
+  document.getElementById('ov-total').textContent = total;
+}
+
+function renderWorkoutsTab(){
+  const workouts = getWorkouts();
+  const select = document.getElementById('workout-select');
+  select.innerHTML = workouts.map(w=>`<option value="${w.id}">${w.name}</option>`).join('');
+
+  const key = todayKey();
+  const day = loadDay(key);
+  const chips = document.getElementById('today-chips');
+  const doneIds = Object.keys(day.done||{}).filter(id=>day.done[id]);
+  if(doneIds.length===0){
+    chips.innerHTML = '<p style="font-size:13px;color:var(--text-secondary);">Nothing logged yet today.</p>';
+  } else {
+    chips.innerHTML = doneIds.map(id=>{
+      const w = workouts.find(w=>w.id===id);
+      const name = w ? w.name : id;
+      return `<span class="chip">${name}<button data-id="${id}" class="unlog-btn">&times;</button></span>`;
+    }).join('');
+    chips.querySelectorAll('.unlog-btn').forEach(btn=>{
+      btn.onclick = ()=>{
+        day.done[btn.dataset.id] = false;
+        saveDay(key, day);
+        renderWorkoutsTab();
+        renderOverview();
+      };
+    });
+  }
+
+  const quoteSlot = document.getElementById('quote-slot');
+  if(doneIds.length>0){
+    if(!day.quote) day.quote = QUOTES[seededIndex(key, QUOTES.length)];
+    saveDay(key, day);
+    quoteSlot.innerHTML = `<div class="quotebox"><p>"${day.quote}"</p></div>`;
+  } else {
+    quoteSlot.innerHTML = '';
+  }
+
+  const manageList = document.getElementById('workout-manage-list');
+  manageList.innerHTML = workouts.map(w=>`
+    <div class="workout-row">
+      <input type="text" value="${w.name}" data-id="${w.id}" class="rename-input">
+      <button class="icon-btn delete-workout-btn" data-id="${w.id}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg>
+      </button>
+    </div>`).join('');
+  manageList.querySelectorAll('.rename-input').forEach(inp=>{
+    inp.onchange = ()=>{
+      const list = getWorkouts();
+      const w = list.find(w=>w.id===inp.dataset.id);
+      if(w){ w.name = inp.value.trim() || w.name; setWorkouts(list); renderWorkoutsTab(); }
+    };
+  });
+  manageList.querySelectorAll('.delete-workout-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      const list = getWorkouts().filter(w=>w.id!==btn.dataset.id);
+      setWorkouts(list);
+      renderWorkoutsTab();
+    };
+  });
+}
+
+document.getElementById('log-workout-btn').onclick = ()=>{
+  const id = document.getElementById('workout-select').value;
+  if(!id) return;
+  const key = todayKey();
+  const day = loadDay(key);
+  day.done = day.done || {};
+  day.done[id] = true;
+  saveDay(key, day);
+  renderWorkoutsTab();
+  renderOverview();
+};
+
+document.getElementById('add-workout-btn').onclick = ()=>{
+  const inp = document.getElementById('new-workout-name');
+  const name = inp.value.trim();
+  if(!name) return;
+  const list = getWorkouts();
+  const id = 'w-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+Date.now();
+  list.push({id, name});
+  setWorkouts(list);
+  inp.value = '';
+  renderWorkoutsTab();
+};
+
+let calView = 'month';
+let calCursor = new Date();
+
+document.getElementById('view-week-btn').onclick = ()=>{ calView='week'; document.getElementById('view-week-btn').classList.add('active'); document.getElementById('view-month-btn').classList.remove('active'); renderCalendar(); };
+document.getElementById('view-month-btn').onclick = ()=>{ calView='month'; document.getElementById('view-month-btn').classList.add('active'); document.getElementById('view-week-btn').classList.remove('active'); renderCalendar(); };
+document.getElementById('cal-prev').onclick = ()=>{ if(calView==='month') calCursor.setMonth(calCursor.getMonth()-1); else calCursor.setDate(calCursor.getDate()-7); renderCalendar(); };
+document.getElementById('cal-next').onclick = ()=>{ if(calView==='month') calCursor.setMonth(calCursor.getMonth()+1); else calCursor.setDate(calCursor.getDate()+7); renderCalendar(); };
+
+function completionColor(pct){
+  if(pct===0) return null;
+  if(pct<1) return {bg:'#AFA9EC', fg:'#26215C'};
+  return {bg:'#534AB7', fg:'#FFFFFF'};
+}
+
+function renderCalendar(){
+  const grid = document.getElementById('cal-grid');
+  const label = document.getElementById('cal-label');
+  const workouts = getWorkouts();
+  const todayStr = todayKey();
+  grid.innerHTML = '';
+
+  if(calView==='month'){
+    const y = calCursor.getFullYear(), m = calCursor.getMonth();
+    label.textContent = calCursor.toLocaleDateString(undefined,{month:'long', year:'numeric'});
+    const firstDow = new Date(y,m,1).getDay();
+    const daysInMonth = new Date(y,m+1,0).getDate();
+    for(let i=0;i<firstDow;i++){
+      const empty = document.createElement('div');
+      empty.className = 'cal-cell empty';
+      grid.appendChild(empty);
+    }
+    for(let dd=1; dd<=daysInMonth; dd++){
+      const dObj = new Date(y,m,dd);
+      const key = dateKey(dObj);
+      grid.appendChild(makeCalCell(dd, key, workouts, key===todayStr));
+    }
+  } else {
+    const start = new Date(calCursor);
+    start.setDate(start.getDate() - start.getDay());
+    label.textContent = start.toLocaleDateString(undefined,{month:'short', day:'numeric'}) + ' - ' +
+      new Date(start.getFullYear(),start.getMonth(),start.getDate()+6).toLocaleDateString(undefined,{month:'short', day:'numeric'});
+    for(let i=0;i<7;i++){
+      const dObj = new Date(start); dObj.setDate(start.getDate()+i);
+      const key = dateKey(dObj);
+      grid.appendChild(makeCalCell(dObj.getDate(), key, workouts, key===todayStr));
+    }
+  }
+}
+
+function makeCalCell(dayNum, key, workouts, isToday){
+  const day = loadDay(key);
+  const doneCount = workouts.filter(w=>day.done && day.done[w.id]).length;
+  const pct = workouts.length ? doneCount/workouts.length : 0;
+  const cell = document.createElement('div');
+  cell.className = 'cal-cell' + (isToday ? ' today' : '');
+  const c = completionColor(pct);
+  if(c){ cell.style.background = c.bg; cell.style.color = c.fg; cell.style.borderColor = c.bg; }
+  cell.textContent = dayNum;
+  cell.onclick = ()=>openDayModal(key);
+  return cell;
+}
+
+function openDayModal(key){
+  const day = loadDay(key);
+  const workouts = getWorkouts();
+  const overlay = document.getElementById('day-overlay');
+  const d = new Date(key+'T00:00:00');
+  document.getElementById('day-modal-date').textContent = d.toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'});
+  const list = document.getElementById('day-workout-list');
+  list.innerHTML = workouts.map(w=>{
+    const done = !!(day.done && day.done[w.id]);
+    return `<div class="workout-row" style="cursor:pointer;" data-id="${w.id}">
+      <span>${w.name}</span>
+      <span style="color:${done?'#534AB7':'var(--text-secondary)'};font-weight:600;">${done?'✓':''}</span>
+    </div>`;
+  }).join('');
+  list.querySelectorAll('.workout-row').forEach(row=>{
+    row.onclick = ()=>{
+      day.done = day.done || {};
+      day.done[row.dataset.id] = !day.done[row.dataset.id];
+      saveDay(key, day);
+      openDayModal(key);
+    };
+  });
+  document.getElementById('day-journal-text').value = day.journal || '';
+  overlay.classList.remove('hidden');
+  overlay.dataset.key = key;
+}
+document.getElementById('day-overlay').addEventListener('click', (e)=>{
+  if(e.target.id==='day-overlay') document.getElementById('day-overlay').classList.add('hidden');
+});
+document.getElementById('day-save-btn').onclick = ()=>{
+  const key = document.getElementById('day-overlay').dataset.key;
+  const day = loadDay(key);
+  day.journal = document.getElementById('day-journal-text').value;
+  saveDay(key, day);
+  document.getElementById('day-overlay').classList.add('hidden');
+  renderCalendar();
+  renderOverview();
+  if(activeTab==='journal') renderJournalTab();
+};
+document.getElementById('day-delete-btn').onclick = ()=>{
+  const key = document.getElementById('day-overlay').dataset.key;
+  deleteDay(key);
+  document.getElementById('day-overlay').classList.add('hidden');
+  renderCalendar();
+  renderOverview();
+  if(activeTab==='journal') renderJournalTab();
+};
+
+function renderJournalTab(){
+  const key = todayKey();
+  const q = getQuestionForDay(key);
+  document.getElementById('journal-question').textContent = q;
+  const day = loadDay(key);
+  document.getElementById('journal-text').value = day.journal || '';
+
+  const past = document.getElementById('past-entries');
+  const keys = [];
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(k && k.startsWith('rooh:log:')) keys.push(k.replace('rooh:log:',''));
+  }
+  keys.sort().reverse();
+  const withJournal = keys.filter(k=>{
+    const d = loadDay(k);
+    return d.journal && d.journal.trim().length>0 && k!==key;
+  }).slice(0,8);
+  if(withJournal.length===0){
+    past.innerHTML = '<p style="font-size:13px;color:var(--text-secondary);">No past entries yet.</p>';
+  } else {
+    past.innerHTML = withJournal.map(k=>{
+      const d = loadDay(k);
+      const dateLabel = new Date(k+'T00:00:00').toLocaleDateString(undefined,{month:'short', day:'numeric'});
+      const snippet = d.journal.length>70 ? d.journal.slice(0,70)+'…' : d.journal;
+      return `<div class="card" style="cursor:pointer;margin-bottom:10px;" data-key="${k}">
+        <p style="font-size:12px;color:var(--text-secondary);margin:0 0 4px;">${dateLabel}</p>
+        <p style="font-size:14px;margin:0;">${snippet}</p>
+      </div>`;
+    }).join('');
+    past.querySelectorAll('[data-key]').forEach(el=>{
+      el.onclick = ()=>openDayModal(el.dataset.key);
+    });
+  }
+}
+document.getElementById('journal-save-btn').onclick = ()=>{
+  const key = todayKey();
+  const day = loadDay(key);
+  day.journal = document.getElementById('journal-text').value;
+  saveDay(key, day);
+  const msg = document.getElementById('journal-saved-msg');
+  msg.style.display = 'block';
+  setTimeout(()=>{ msg.style.display='none'; }, 2000);
+  renderOverview();
+  renderJournalTab();
+};
+
+switchTab('overview');
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
